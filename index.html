@@ -4,13 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="icon.svg" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#1e9e4f" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="축구뉴스" />
+    
     <title>축구 뉴스보드</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -201,6 +195,7 @@
       .badge-grass { background: var(--grass-soft); }
       .badge-sun { background: var(--sun-soft); }
       .badge-grape { background: var(--grape-soft); }
+      .badge-coral { background: var(--coral-soft); }
       .section-sub { margin: 2px 0 18px 64px; color: var(--ink-soft); font-weight: 500; }
       @media (max-width: 560px) { .section-sub { margin-left: 0; } }
 
@@ -291,6 +286,34 @@
         color: var(--grape); min-width: 76px;
       }
       .word p { margin: 2px 0 0; font-size: 17px; }
+
+      /* 최선을 다하는 선수의 이야기 */
+      .story { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      @media (min-width: 720px) {
+        .story { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+      }
+      .story-photo { margin: 0; }
+      .story-photo img {
+        display: block; width: 100%; aspect-ratio: 1200 / 740;
+        object-fit: cover; border-radius: 20px;
+      }
+      .story-photo figcaption {
+        margin-top: 8px; font-size: 15px; font-weight: 700; color: var(--ink-soft);
+      }
+      .story-mind {
+        background: var(--sun-soft); border-radius: 18px;
+        padding: 16px 20px; margin: 14px 0;
+      }
+      .story-mind .mind-label { font-weight: 900; font-size: 15px; margin: 0 0 4px; }
+      .story-mind .mind-text {
+        font-family: "Jua", "Noto Sans KR", sans-serif;
+        font-size: clamp(24px, 5vw, 32px); line-height: 1.35; margin: 0;
+        word-break: keep-all;
+      }
+      .story-word {
+        background: var(--coral-soft); border-radius: 14px;
+        padding: 10px 16px; font-weight: 700; font-size: 16px;
+      }
 
       /* 퀴즈 */
       .quiz { background: var(--grape-soft); border-radius: 24px; padding: 26px; }
@@ -395,7 +418,7 @@
       .award b { font-weight: 900; }
       .card.wide { grid-column: 1 / -1; }
     </style>
-  </head>
+  <link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1e9e4f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="축구뉴스"></head>
 
   <body>
     <div class="wrap">
@@ -439,6 +462,7 @@
           <li>K리그 이적 소식이 있어요. 김도혁 선수는 광주FC로 가고, 김주성 선수와 디오구 고메스 선수는 아직 확정되지 않은 소식이에요.</li>
           <li>이강인 선수는 아시안컵 일정이 미뤄져서 1월에도 아틀레티코 마드리드 경기에 집중할 수 있게 됐어요.</li>
           <li>PSG, 레알 마드리드, 바르셀로나, 바이에른 뮌헨, 도르트문트는 최근 이틀 동안 새 경기가 확인되지 않았어요. 크리스마스 휴식기예요.</li>
+          <li>하피냐 선수의 이야기도 있어요. 90분이 돼도, 5-0으로 이기고 있어도 전력 질주하겠다는 마음가짐이에요.</li>
         </ul>
       </div>
 
@@ -543,6 +567,37 @@
             <button type="button" class="ratings-btn" data-open="ratings-2">⭐ 선수 평점 보기</button>
           </article>
         </div>
+      </section>
+
+      <section aria-labelledby="story-title">
+        <div class="section-head">
+          <span class="section-badge badge-coral" aria-hidden="true">🔥</span>
+          <h2 class="section-title" id="story-title">최선을 다하는 선수의 이야기</h2>
+        </div>
+        <p class="section-sub">끝까지 열심히 뛰는 선수의 인터뷰 이야기예요.</p>
+        <article class="card story">
+          <figure class="story-photo">
+            <img
+              src="https://scontent.cdninstagram.com/v/t51.82787-15/983041070_17960635821300420_1367181696181717720_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&ig_cache_key=NDA2MTI1OTM2ODE3NDQ3NTUzMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=a54f6b&efg=eyJlZmdfdGFnIjoiYmVzdF9pbWFnZV91cmxnZW4uQ0FST1VTRUxfSVRFTS5DMyJ9&_nc_ohc=ISKhZl8bKI8Q7kNvwFEXpD6&_nc_oc=AdryWlCqCtMeQWP8BXFw0Dr94j6edSy9IugwC-3oBKkMfTb0heE6rqAyxpwG3HC0HyaLxQ3RD-ssmy7TI2qjwaL_&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=6P8ctkQa3yHcfqNFN7tlTw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQafn8C57Y8qGssVlUV6tw-XoS48kkQRSoUtBlohRLVOKQ&oe=6B37AF5D"
+              alt="바르셀로나 유니폼을 입고 경기장에서 달리는 하피냐 선수"
+            />
+            <figcaption>경기장에서 달리는 하피냐 선수예요.</figcaption>
+          </figure>
+          <div>
+            <span class="tag tag-coral">선수 인터뷰</span>
+            <h3>하피냐, 끝까지 전력 질주해요</h3>
+            <p>하피냐 선수가 인터뷰에서 마음가짐을 말했어요.</p>
+            <p>경기 시간이 90분이 돼도 쉬지 않겠다는 뜻이에요.</p>
+            <p>점수가 5-0이라 크게 이기고 있어도 마찬가지예요.</p>
+            <div class="story-mind">
+              <p class="mind-label">💪 오늘의 마음가짐</p>
+              <p class="mind-text">90분이 돼도, 5-0으로 이기고 있어도 전력 질주!</p>
+            </div>
+            <p>이미 많이 이기고 있으면 천천히 뛰고 싶을 수도 있어요.</p>
+            <p>하지만 하피냐 선수는 끝까지 최선을 다하겠다고 했어요.</p>
+            <p class="story-word">📖 전력 질주: 온 힘을 다해 아주 빠르게 달리는 것이에요.</p>
+          </div>
+        </article>
       </section>
 
       <section aria-labelledby="quiz-title">
